@@ -1679,7 +1679,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 <td class="py-4 px-4 text-sm text-gray-600">${date}</td>
                 <td class="py-4 px-4 text-sm text-gray-600">${amountFormatted}</td>
                 <td class="py-4 px-4 text-sm text-gray-600">
-                    <button class="text-blue-600 hover:text-blue-800">
+                    <button class="text-blue-600 hover:text-blue-800" onclick="window.location.href='transaction_detail.php?id=${data.previewId}'">
                         <i class="fas fa-eye"></i>
                     </button>
                 </td>
@@ -1712,16 +1712,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                         
                         const amountFormatted = transaction.Amount ? `<i class="fas fa-money-bill-wave text-green-600 mr-1"></i>${parseFloat(transaction.Amount).toLocaleString('en-US', {minimumFractionDigits: 2})}` : '--';
                         const refNumber = transaction.PVNumber || '--';
+                        const date = transaction.EntryDate || '--';
+                        const previewId = transaction.PreviewID || transaction.previewId || '';
                         
                         row.innerHTML = `
                             <td class="py-4 px-4 text-sm font-medium text-gray-900">${transaction.BudgetHeading || '--'}</td>
                             <td class="py-4 px-4 text-sm text-gray-600">${transaction.Description || '--'}</td>
                             <td class="py-4 px-4 text-sm text-gray-600">${transaction.Partner || '--'}</td>
                             <td class="py-4 px-4 text-sm text-gray-600">${refNumber}</td>
-                            <td class="py-4 px-4 text-sm text-gray-600">${transaction.EntryDate || '--'}</td>
+                            <td class="py-4 px-4 text-sm text-gray-600">${date}</td>
                             <td class="py-4 px-4 text-sm text-gray-600">${amountFormatted}</td>
                             <td class="py-4 px-4 text-sm text-gray-600">
-                                <button class="text-blue-600 hover:text-blue-800" onclick="viewTransaction(${transaction.PreviewID})">
+                                <button class="text-blue-600 hover:text-blue-800" onclick="window.location.href='transaction_detail.php?id=${previewId}'">
                                     <i class="fas fa-eye"></i>
                                 </button>
                             </td>
@@ -1738,9 +1740,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             });
         }
         
-        function viewTransaction(id) {
-            showToast('Transaction details view coming soon!', 'info');
-        }
 
         // --- Event Listeners ---
 
